@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MedTech — Smart Telemedicine</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:#0F172A;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.glass{background:rgba(255,255,255,.7);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 40px -12px rgba(13,148,136,.25)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse2{0%{r:7;opacity:.9}100%{r:22;opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes scan{0%{top:0}100%{top:calc(100% - 3px)}}
+.fl{animation:float 5s ease-in-out infinite}.fl2{animation:float 6.5s ease-in-out -2s infinite}
+.up{animation:up .6s both}.sl{animation:slide .4s both}.pp{animation:pop .3s both}
+.ring{animation:pulse2 1.8s ease-out infinite}
+.scanl{position:absolute;left:0;right:0;height:3px;background:#0D9488;box-shadow:0 0 18px 6px rgba(13,148,136,.6);animation:scan 1.2s ease-in-out infinite alternate}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -14px rgba(15,23,42,.25)}
+.snap::-webkit-scrollbar{height:6px}.snap::-webkit-scrollbar-thumb{background:#99f6e4;border-radius:9px}
+.btn{background:#0D9488;color:#fff;border-radius:14px;padding:.7rem 1.2rem;font-weight:600;transition:transform .2s,background .2s}.btn:hover{background:#0f766e;transform:translateY(-2px)}
+.btn2{background:#fff;color:#0F172A;border:1px solid #cbd5e1;border-radius:14px;padding:.7rem 1.2rem;font-weight:600;transition:transform .2s}.btn2:hover{transform:translateY(-2px)}
+.pill{border-radius:999px;padding:.35rem .9rem;font-size:.85rem;border:1px solid #cbd5e1;background:#fff;transition:.2s}.pill.on{background:#0D9488;color:#fff;border-color:#0D9488}
+</style></head><body><div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+let LANG="uz";
+const UZ={"Symptoms":"Simptomlar","Doctors":"Shifokorlar","Pharmacy":"Dorixona","Licensed doctors · 24/7":"Litsenziyali shifokorlar · 24/7","Healthcare that comes to":"Tibbiyot endi","you":"sizga yaqin","Check symptoms, see a verified specialist online, and get medicines delivered to your door.":"Simptomlarni tekshiring, tasdiqlangan mutaxassisga onlayn murojaat qiling va dori-darmonni uyingizgacha yetkazib oling.","Check Symptoms Now":"Simptomlarni tekshirish","Book a Doctor":"Shifokorga yozilish","12k+ reviews":"12 mingdan ortiq sharh","Verified":"Tasdiqlangan","licensed doctors":"litsenziyali shifokorlar","Online in 5 min":"5 daqiqada onlayn","Smart Symptom Checker":"Aqlli simptom tekshiruvi","Tap a glowing point where it hurts. For mild, non-emergency symptoms only.":"Og‘riyotgan joydagi yonib turgan nuqtani bosing. Faqat yengil, shoshilinch bo‘lmagan simptomlar uchun.","front":"old","back":"orqa","view":"ko‘rinish","Select a body area to begin":"Boshlash uchun tana qismini tanlang","— tell us more":"— batafsil ayting","Pain intensity:":"Og‘riq kuchi:","Duration":"Davomiyligi","Hours":"Soatlar","1–3 days":"1–3 kun","~1 week":"~1 hafta","2+ weeks":"2+ hafta","Type of pain":"Og‘riq turi","dull":"xira","sharp":"o‘tkir","throbbing":"lo‘qillovchi","burning":"kuydiruvchi","Get my result":"Natijani ko‘rish","A specialist visit is recommended":"Mutaxassisga murojaat qilish tavsiya etiladi","Looks mild — home care should help":"Yengil holat — uyda parvarish yordam beradi","Risk score":"Xavf bali","Book now":"Hozir yozilish","Home care":"Uyda parvarish","OTC options":"Retseptsiz dorilar","If it worsens or lasts more than a few days, see a doctor.":"Ahvol yomonlashsa yoki bir necha kundan ortiq davom etsa, shifokorga boring.","Adjust answers":"Javoblarni o‘zgartirish","Head":"Bosh","Chest":"Ko‘krak","Stomach":"Qorin","Left arm":"Chap qo‘l","Right arm":"O‘ng qo‘l","Left knee":"Chap tizza","Right knee":"O‘ng tizza","Back of head":"Ensa","Upper back":"Yuqori orqa","Lower back":"Bel","Left leg":"Chap oyoq","Right leg":"O‘ng oyoq","Back":"Orqa","Arm":"Qo‘l","Leg / Knee":"Oyoq / Tizza","All":"Hammasi","Therapist":"Terapevt","Neurologist":"Nevrolog","Traumatologist":"Travmatolog","Pediatrician":"Pediatr","Rest in a dark, quiet room":"Qorong‘i, tinch xonada dam oling","Drink 2 glasses of water":"2 stakan suv iching","Apply a cool compress to the forehead":"Peshonaga sovuq kompress qo‘ying","Sit upright and breathe slowly":"To‘g‘ri o‘tiring va sekin nafas oling","Avoid heavy exertion today":"Bugun og‘ir yuklamadan saqlaning","Note if the pain changes with breathing":"Og‘riq nafas olganda o‘zgarishiga e’tibor bering","Eat light: rice, banana, toast":"Yengil ovqatlaning: guruch, banan, tost","Sip water or herbal tea":"Suv yoki o‘simlik choyi ichib turing","Avoid spicy and fatty food":"Achchiq va yog‘li ovqatdan saqlaning","Keep gently moving, avoid bed rest":"Asta harakatlanib turing, yotib qolmang","Apply a warm pad for 15 min":"15 daqiqa issiq grelka qo‘ying","Check your sitting posture":"O‘tirish holatingizni tekshiring","Rest the arm, avoid lifting":"Qo‘lga dam bering, og‘ir ko‘tarmang","Cold pack 10 min, 3× a day":"Kuniga 3 marta 10 daqiqadan sovuq qo‘ying","Keep it slightly elevated":"Biroz baland tutib turing","Rest and elevate the leg":"Oyoqqa dam bering va baland qo‘ying","Avoid stairs and running":"Zinadan chiqish va yugurishdan saqlaning","Paracetamol 500 mg":"Paratsetamol 500 mg","Antacid chewables":"Antatsid tabletkalari","Throat lozenges":"Tomoq uchun pastilkalar","Oral rehydration salts":"Regidron (suyuqlik tuzlari)","Antispasmodic tablets":"Spazmolitik tabletkalar","Topical diclofenac gel":"Diklofenak geli","Elastic bandage":"Elastik bint","Elastic knee support":"Elastik tizzalik","Top Specialists":"Eng yaxshi mutaxassislar","Search doctor":"Shifokorni qidirish","Top rated":"Reytingi yuqori","Lowest fee":"Eng arzon narx","Most experience":"Eng ko‘p tajriba","No doctors match.":"Mos shifokor topilmadi.","yrs":"yil","/ consult":"/ konsultatsiya","Quick book":"Tez yozilish","Video Consultation":"Video konsultatsiya","In-Clinic Visit":"Klinikaga tashrif","SMS reminder":"SMS eslatma","Telegram reminder":"Telegram eslatma","Confirm booking":"Yozilishni tasdiqlash","Booking confirmed":"Yozilish tasdiqlandi","Video consultation":"Video konsultatsiya","In-clinic visit":"Klinikaga tashrif","Done":"Tayyor","Close":"Yopish","Digital Pharmacy & Prescription Hub":"Raqamli dorixona va retseptlar markazi","My E-Prescriptions":"Mening elektron retseptlarim","Upload paper Rx":"Qog‘oz retsept yuklash","E-Rx #2841 · Dr. Rakhimov":"E-retsept №2841 · Dr. Rakhimov","E-Rx #2790 · Dr. Karimova":"E-retsept №2790 · Dr. Karimova","medicines · valid 30 days":"ta dori · 30 kun amal qiladi","Drag & drop or tap to upload":"Faylni tashlang yoki bosib yuklang","Reading prescription (OCR)…":"Retsept o‘qilmoqda (OCR)…","JPG, PNG or PDF":"JPG, PNG yoki PDF","Choose a prescription to see matching pharmacies.":"Mos dorixonalarni ko‘rish uchun retseptni tanlang.","Matched medicines":"Topilgan dorilar","· in stock":"· mavjud","Total":"Jami","Free doorstep delivery · ~45 min":"Eshikkacha bepul yetkazish · ~45 daqiqa","Order delivery":"Yetkazib berishni buyurtma qilish","Order tracking":"Buyurtmani kuzatish","Order placed":"Buyurtma qabul qilindi","Pharmacy packing":"Dorixona qadoqlamoqda","Courier on the way":"Kuryer yo‘lda","Delivered":"Yetkazildi","New order":"Yangi buyurtma","Prescription":"Retsept","Emergency disclaimer:":"Shoshilinch holat haqida ogohlantirish:","MedTech does not replace emergency care. For severe chest pain, trouble breathing, stroke signs, heavy bleeding or loss of consciousness, call an ambulance (103) immediately.":"MedTech shoshilinch tibbiy yordamni almashtirmaydi. Kuchli ko‘krak og‘rig‘i, nafas qisilishi, insult belgilari, kuchli qon ketish yoki hushdan ketish holatlarida darhol tez yordamga (103) qo‘ng‘iroq qiling.","Information shown is general guidance, not a diagnosis.":"Ko‘rsatilgan ma’lumotlar umumiy tavsiya, tashxis emas.","Support chat":"Qo‘llab-quvvatlash chati"};
+const tr=s=>{if(LANG!=="uz")return s;const k=s.trim();return UZ[k]?s.replace(k,()=>UZ[k]):s};
+const _ce=React.createElement;
+React.createElement=(t,p,...c)=>{if(p&&LANG==="uz"){for(const k of ["placeholder","aria-label","alt"])if(typeof p[k]==="string")p={...p,[k]:tr(p[k])}}return _ce(t,p,...c.map(x=>typeof x==="string"?tr(x):x))};
+const LOC=()=>LANG==="uz"?"uz":"en";
+const X=(u,e)=>LANG==="uz"?u:e;
+const P={x:"M18 6 6 18M6 6l12 12",ck:"M20 6 9 17l-5-5",st:"M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.800 5.600 21.500l1.700-7.200L2 9.600 9 9z",se:"m21 21-4.3-4.3M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z",up:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12",sh:"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",ca:"M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",vi:"m22 8-6 4 6 4V8zM2 6h14v12H2z",bu:"M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1",ph:"M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"};
+const Ic=({n,s=18,c=""})=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={c}><path d={P[n]}/></svg>;
+
+const DOCS=[
+{id:1,n:"Dr. Aziza Karimova",sp:"Neurologist",r:4.9,ex:14,fee:35,h:174},
+{id:2,n:"Dr. Timur Rakhimov",sp:"Therapist",r:4.8,ex:11,fee:25,h:200},
+{id:3,n:"Dr. Malika Yusupova",sp:"Pediatrician",r:4.9,ex:9,fee:28,h:12},
+{id:4,n:"Dr. Sardor Nazarov",sp:"Traumatologist",r:4.7,ex:17,fee:40,h:260},
+{id:5,n:"Dr. Nilufar Aliyeva",sp:"Therapist",r:4.6,ex:6,fee:20,h:330},
+{id:6,n:"Dr. Javlon Ergashev",sp:"Neurologist",r:4.8,ex:12,fee:38,h:140}];
+const SPECS=["All","Therapist","Neurologist","Traumatologist","Pediatrician"];
+DOCS.forEach(d=>{const f=d.n.split(" ")[1].toLowerCase();Object.assign(d,{lg:f,pw:f[0].toUpperCase()+f.slice(1)+"#2026",bio:"",ph:"+998 90 123 45 6"+d.id,on:true})});
+
+const REG={
+head:{l:"Head",sp:"Neurologist",tips:["Rest in a dark, quiet room","Drink 2 glasses of water","Apply a cool compress to the forehead"],otc:["Paracetamol 500 mg","Ibuprofen 200 mg"]},
+chest:{l:"Chest",sp:"Therapist",tips:["Sit upright and breathe slowly","Avoid heavy exertion today","Note if the pain changes with breathing"],otc:["Antacid chewables","Throat lozenges"]},
+abdomen:{l:"Stomach",sp:"Therapist",tips:["Eat light: rice, banana, toast","Sip water or herbal tea","Avoid spicy and fatty food"],otc:["Oral rehydration salts","Antispasmodic tablets"]},
+back:{l:"Back",sp:"Traumatologist",tips:["Keep gently moving, avoid bed rest","Apply a warm pad for 15 min","Check your sitting posture"],otc:["Topical diclofenac gel","Ibuprofen 200 mg"]},
+arm:{l:"Arm",sp:"Traumatologist",tips:["Rest the arm, avoid lifting","Cold pack 10 min, 3× a day","Keep it slightly elevated"],otc:["Topical diclofenac gel","Elastic bandage"]},
+leg:{l:"Leg / Knee",sp:"Traumatologist",tips:["Rest and elevate the leg","Cold pack 10 min, 3× a day","Avoid stairs and running"],otc:["Topical diclofenac gel","Elastic knee support"]}};
+const SPOTS={front:[["head",100,34,"Head"],["chest",100,112,"Chest"],["abdomen",100,170,"Stomach"],["arm",52,150,"Left arm"],["arm",148,150,"Right arm"],["leg",84,300,"Left knee"],["leg",116,300,"Right knee"]],
+back:[["head",100,34,"Back of head"],["back",100,110,"Upper back"],["back",100,172,"Lower back"],["arm",52,150,"Left arm"],["arm",148,150,"Right arm"],["leg",84,320,"Left leg"],["leg",116,320,"Right leg"]]};
+
+function Body({side,onPick,active}){
+ const f="#E6F2FF",s="#0D9488";
+ return <svg viewBox="0 0 200 420" className="w-full max-h-[520px] mx-auto">
+  <g fill={f} stroke={s} strokeWidth="2">
+   <circle cx="100" cy="36" r="24"/><rect x="90" y="56" width="20" height="16" rx="6"/>
+   <path d="M62 78q38-14 76 0l10 70-14 8-6-48-4 76H76l-4-76-6 48-14-8z"/>
+   <rect x="38" y="90" width="22" height="100" rx="11" transform="rotate(8 49 140)"/><rect x="140" y="90" width="22" height="100" rx="11" transform="rotate(-8 151 140)"/>
+   <rect x="72" y="205" width="26" height="190" rx="13"/><rect x="102" y="205" width="26" height="190" rx="13"/>
+  </g>
+  {SPOTS[side].map(([k,x,y,l],i)=><g key={side+i} onClick={()=>onPick(k,l)} style={{cursor:"pointer"}}>
+   <circle cx={x} cy={y} r="7" fill="#0D9488" opacity=".35" className="ring"/>
+   <circle cx={x} cy={y} r={active===l?9:7} fill={active===l?"#0F172A":"#0D9488"} stroke="#fff" strokeWidth="2"/><title>{l}</title></g>)}
+ </svg>;
+}
+
+function Checker({onBook}){
+ const [side,setSide]=useState("front"),[sp,setSp]=useState(null),[f,setF]=useState({i:4,d:1,t:"dull"}),[res,setRes]=useState(null);
+ const run=()=>{const dw=f.d<1?0:f.d<=3?1:f.d<=14?2:3,tw={sharp:2,throbbing:1,burning:1,dull:0}[f.t];
+  const sc=f.i+dw+tw;setRes({hi:sc>=10||f.i>=8,sc});};
+ const r=sp&&REG[sp.k];
+ const doc=r&&(DOCS.filter(d=>d.on&&d.sp===r.sp).sort((a,b)=>b.r-a.r)[0]||DOCS.find(d=>d.on)||DOCS[0]);
+ return <section id="check" className="py-20 bg-[#F0F7FF]"><div className="max-w-6xl mx-auto px-5">
+  <h2 className="text-3xl md:text-4xl font-bold">Smart Symptom Checker</h2>
+  <p className="text-slate-600 mt-2 max-w-xl">Tap a glowing point where it hurts. For mild, non-emergency symptoms only.</p>
+  <div className="grid md:grid-cols-2 gap-8 mt-10">
+   <div className="glass rounded-3xl p-6"><div className="flex justify-center gap-2 mb-2">
+    {["front","back"].map(s=><button key={s} onClick={()=>{setSide(s);setSp(null);setRes(null)}} className={"pill capitalize "+(side===s?"on":"")}>{s} view</button>)}</div>
+    <Body side={side} active={sp&&sp.l} onPick={(k,l)=>{setSp({k,l});setRes(null);setF({i:4,d:1,t:"dull"})}}/></div>
+   <div className="glass rounded-3xl p-6 min-h-[420px]">
+    {!sp&&<div className="h-full flex flex-col items-center justify-center text-center text-slate-500 py-16"><div className="w-14 h-14 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center fl"><Ic n="sh" s={26}/></div><p className="mt-4 font-medium">Select a body area to begin</p></div>}
+    {sp&&!res&&<div key={sp.l} className="sl space-y-5"><h3 className="text-xl font-bold">{sp.l} — tell us more</h3>
+     <div><label className="text-sm font-semibold">Pain intensity: <span className="text-teal-600">{f.i}/10</span></label>
+      <input type="range" min="1" max="10" value={f.i} onChange={e=>setF({...f,i:+e.target.value})} className="w-full accent-teal-600"/></div>
+     <div><p className="text-sm font-semibold mb-2">Duration</p><div className="flex flex-wrap gap-2">{[[0,"Hours"],[1,"1–3 days"],[7,"~1 week"],[20,"2+ weeks"]].map(([v,l])=><button key={v} onClick={()=>setF({...f,d:v})} className={"pill "+(f.d===v?"on":"")}>{l}</button>)}</div></div>
+     <div><p className="text-sm font-semibold mb-2">Type of pain</p><div className="flex flex-wrap gap-2">{["dull","sharp","throbbing","burning"].map(t=><button key={t} onClick={()=>setF({...f,t})} className={"pill capitalize "+(f.t===t?"on":"")}>{t}</button>)}</div></div>
+     <button className="btn w-full" onClick={run}>Get my result</button></div>}
+    {sp&&res&&<div className="pp space-y-4">
+     <div className={"rounded-2xl p-4 "+(res.hi?"bg-amber-50 border border-amber-300":"bg-emerald-50 border border-emerald-300")}>
+      <p className="font-bold">{res.hi?"A specialist visit is recommended":"Looks mild — home care should help"}</p>
+      <p className="text-sm text-slate-600">Risk score {res.sc}/15 · {sp.l}</p></div>
+     {res.hi?<div className="flex items-center gap-3 card glass rounded-2xl p-4"><Avatar d={doc}/><div className="flex-1"><p className="font-semibold">{doc.n}</p><p className="text-sm text-slate-500">{doc.sp} · ★ {doc.r}</p></div><button className="btn" onClick={()=>onBook(doc)}>Book now</button></div>
+     :<><div><p className="font-semibold mb-1">Home care</p><ul className="text-sm text-slate-700 space-y-1">{r.tips.map(t=><li key={t} className="flex gap-2"><Ic n="ck" s={16} c="text-teal-600 mt-0.5 shrink-0"/>{t}</li>)}</ul></div>
+      <div><p className="font-semibold mb-1">OTC options</p><div className="flex flex-wrap gap-2">{r.otc.map(o=><span key={o} className="pill">{o}</span>)}</div></div>
+      <p className="text-xs text-slate-500">If it worsens or lasts more than a few days, see a doctor.</p></>}
+     <button className="btn2 w-full" onClick={()=>setRes(null)}>Adjust answers</button></div>}
+   </div></div></div></section>;
+}
+
+const Avatar=({d,s=56})=><div style={{width:s,height:s,background:`linear-gradient(135deg,hsl(${d.h} 60% 80%),hsl(${d.h+40} 55% 55%))`}} className="rounded-2xl flex items-center justify-center text-white font-bold shrink-0">{d.n.split(" ").slice(1).map(w=>w[0]).join("")}</div>;
+
+function Doctors({onBook}){
+ const [sp,setSp]=useState("All"),[q,setQ]=useState(""),[sort,setSort]=useState("r");
+ const L=DOCS.filter(d=>d.on&&(sp==="All"||d.sp===sp)&&d.n.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>sort==="r"?b.r-a.r:sort==="f"?a.fee-b.fee:b.ex-a.ex);
+ return <section id="docs" className="py-20"><div className="max-w-6xl mx-auto px-5">
+  <h2 className="text-3xl md:text-4xl font-bold">Top Specialists</h2>
+  <div className="flex flex-wrap gap-3 mt-6 items-center">
+   <div className="relative"><Ic n="se" c="absolute left-3 top-3 text-slate-400"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search doctor" className="pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 outline-none focus:border-teal-600"/></div>
+   <select value={sort} onChange={e=>setSort(e.target.value)} className="py-2.5 px-3 rounded-xl border border-slate-300 bg-white"><option value="r">Top rated</option><option value="f">Lowest fee</option><option value="e">Most experience</option></select>
+   <div className="flex flex-wrap gap-2">{SPECS.map(s=><button key={s} onClick={()=>setSp(s)} className={"pill "+(sp===s?"on":"")}>{s}</button>)}</div></div>
+  <div className="snap flex gap-5 overflow-x-auto mt-8 pb-4" style={{scrollSnapType:"x mandatory"}}>
+   {L.map(d=><div key={d.id} style={{scrollSnapAlign:"start"}} className="card up glass rounded-3xl p-5 min-w-[260px] w-[260px] bg-white">
+    <Avatar d={d} s={72}/><p className="font-bold mt-4">{d.n}</p><p className="text-teal-700 text-sm">{d.sp}</p>
+    <p className="text-sm text-slate-500 mt-2 flex items-center gap-1"><Ic n="st" s={14} c="text-amber-500"/>{d.r} · {d.ex} yrs</p>
+    <p className="mt-3 font-semibold">${d.fee} <span className="text-slate-400 font-normal text-sm">/ consult</span></p>
+    <button className="btn w-full mt-4" onClick={()=>onBook(d)}>Quick book</button></div>)}
+   {!L.length&&<p className="text-slate-500">No doctors match.</p>}</div></div></section>;
+}
+
+function Booking({d,onClose,onSave}){
+ const days=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()+i);return x});
+ const [di,setDi]=useState(0),[t,setT]=useState(null),[mode,setMode]=useState("video"),[sms,setSms]=useState(true),[tg,setTg]=useState(false),[ok,setOk]=useState(false);
+ const slots=["09:00","09:30","10:30","11:00","12:00","14:00","15:30","16:00","17:30"];
+ const taken=k=>((d.id*7+di*3+slots.indexOf(k)*5)%4)===0;
+ return <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-end sm:items-center justify-center p-3" onClick={onClose}>
+  <div className="pp bg-white rounded-3xl w-full max-w-lg p-6 max-h-[92vh] overflow-y-auto" onClick={e=>e.stopPropagation()}>
+   {ok?<div className="text-center py-8"><div className="w-16 h-16 mx-auto rounded-full bg-teal-600 text-white flex items-center justify-center pp"><Ic n="ck" s={32}/></div>
+    <h3 className="text-xl font-bold mt-4">Booking confirmed</h3><p className="text-slate-600 mt-1">{d.n} · {days[di].toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"long"})} · {t}<br/>{mode==="video"?"Video consultation":"In-clinic visit"}</p><button className="btn mt-6" onClick={onClose}>Done</button></div>:<>
+   <div className="flex items-center gap-3"><Avatar d={d}/><div className="flex-1"><p className="font-bold">{d.n}</p><p className="text-sm text-slate-500">{d.sp} · ${d.fee}</p></div><button onClick={onClose} aria-label="Close"><Ic n="x"/></button></div>
+   <div className="grid grid-cols-2 gap-2 mt-5">{[["video","Video Consultation","vi"],["clinic","In-Clinic Visit","bu"]].map(([k,l,i])=><button key={k} onClick={()=>setMode(k)} className={"rounded-2xl border p-3 flex items-center gap-2 text-sm font-semibold transition "+(mode===k?"border-teal-600 bg-teal-50 text-teal-800":"border-slate-200")}><Ic n={i}/>{l}</button>)}</div>
+   <div className="flex gap-2 overflow-x-auto mt-5 pb-1">{days.map((x,i)=><button key={i} onClick={()=>{setDi(i);setT(null)}} className={"pill shrink-0 text-center "+(di===i?"on":"")}><span className="block text-xs">{x.toLocaleDateString(LOC(),{weekday:"short"})}</span><b>{x.getDate()}</b></button>)}</div>
+   <div className="grid grid-cols-3 gap-2 mt-4">{slots.map(s=>{const bz=taken(s);return <button key={s} disabled={bz} onClick={()=>setT(s)} className={"pill "+(t===s?"on":"")+(bz?" opacity-40 line-through":"")}>{s}</button>})}</div>
+   <div className="mt-5 space-y-2 text-sm">{[["SMS reminder",sms,setSms],["Telegram reminder",tg,setTg]].map(([l,v,fn])=><label key={l} className="flex justify-between items-center"><span>{l}</span><input type="checkbox" checked={v} onChange={e=>fn(e.target.checked)} className="accent-teal-600 w-5 h-5"/></label>)}</div>
+   <button disabled={!t} className="btn w-full mt-5 disabled:opacity-40" onClick={()=>{onSave({id:d.id,date:days[di].toISOString(),t,mode,pt:"Bemor #"+(1000+Math.floor(Math.random()*9000))});setOk(true)}}>Confirm booking</button></>}
+  </div></div>;
+}
+
+const MEDS=[{id:"a",n:"Amoxicillin 500 mg",b:3.2},{id:"b",n:"Paracetamol 500 mg",b:0.9},{id:"c",n:"Omeprazole 20 mg",b:2.4},{id:"d",n:"Vitamin D3 2000 IU",b:4.1},{id:"e",n:"Ibuprofen 200 mg",b:1.3},{id:"f",n:"Loratadine 10 mg",b:1.8}];
+const PH=[["Dori-Darmon",1],["GreenCare",.94],["Pharm+",1.07]];
+const ERX=[{id:"r1",t:"E-Rx #2841 · Dr. Rakhimov",m:["a","b","c"]},{id:"r2",t:"E-Rx #2790 · Dr. Karimova",m:["e","d"]}];
+const STEPS=["Order placed","Pharmacy packing","Courier on the way","Delivered"];
+
+function Pharmacy(){
+ const [mode,setMode]=useState("e"),[scan,setScan]=useState(false),[items,setItems]=useState(null),[drag,setDrag]=useState(false),[img,setImg]=useState(null),[order,setOrder]=useState(-1),[ph,setPh]=useState({});
+ const fr=useRef();
+ const load=ids=>setItems(ids.map(i=>MEDS.find(m=>m.id===i)));
+ const doFile=f=>{if(!f)return;setImg(f.type.startsWith("image/")?URL.createObjectURL(f):null);setItems(null);setScan(true);setTimeout(()=>{setScan(false);load(["a","b","c"])},2600)};
+ useEffect(()=>{if(order>=0&&order<3){const t=setTimeout(()=>setOrder(order+1),2200);return()=>clearTimeout(t)}},[order]);
+ const price=m=>{const p=PH[ph[m.id]??0];return +(m.b*p[1]).toFixed(2)};
+ const total=items?items.reduce((s,m)=>s+price(m),0).toFixed(2):0;
+ return <section id="pharm" className="py-20 bg-[#F0F7FF]"><div className="max-w-6xl mx-auto px-5">
+  <h2 className="text-3xl md:text-4xl font-bold">Digital Pharmacy & Prescription Hub</h2>
+  <div className="grid md:grid-cols-2 gap-8 mt-10">
+   <div className="glass rounded-3xl p-6"><div className="flex gap-2 mb-4">{[["e","My E-Prescriptions"],["p","Upload paper Rx"]].map(([k,l])=><button key={k} onClick={()=>{setMode(k);setItems(null);setOrder(-1)}} className={"pill "+(mode===k?"on":"")}>{l}</button>)}</div>
+    {mode==="e"?<div className="space-y-3">{ERX.map(r=><button key={r.id} onClick={()=>{load(r.m);setOrder(-1)}} className="card w-full text-left bg-white rounded-2xl p-4 border border-slate-200"><p className="font-semibold">{r.t}</p><p className="text-sm text-slate-500">{r.m.length} medicines · valid 30 days</p></button>)}</div>
+    :<div onDragOver={e=>{e.preventDefault();setDrag(true)}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);doFile(e.dataTransfer.files[0])}} onClick={()=>fr.current.click()}
+      className={"relative overflow-hidden cursor-pointer rounded-2xl border-2 border-dashed h-64 flex flex-col items-center justify-center text-center transition "+(drag?"border-teal-600 bg-teal-50":"border-slate-300 bg-white")}>
+      <input ref={fr} type="file" accept="image/*,.pdf" hidden onChange={e=>doFile(e.target.files[0])}/>
+      {img&&<img src={img} alt="Prescription" className="absolute inset-0 w-full h-full object-cover opacity-60"/>}
+      {scan&&<div className="scanl"/>}
+      <div className="relative"><Ic n="up" s={32} c="mx-auto text-teal-600"/><p className="font-semibold mt-2">{scan?"Reading prescription (OCR)…":"Drag & drop or tap to upload"}</p><p className="text-xs text-slate-500">JPG, PNG or PDF</p></div></div>}
+   </div>
+   <div className="glass rounded-3xl p-6">
+    {!items&&<p className="text-slate-500 text-center py-20">Choose a prescription to see matching pharmacies.</p>}
+    {items&&order<0&&<div className="pp"><p className="font-bold mb-3">Matched medicines</p>
+     {items.map(m=><div key={m.id} className="flex items-center gap-3 py-2 border-b border-slate-100"><div className="flex-1"><p className="font-medium text-sm">{m.n}</p>
+      <select value={ph[m.id]??0} onChange={e=>setPh({...ph,[m.id]:+e.target.value})} className="text-xs mt-1 border border-slate-200 rounded-lg px-1 py-1 bg-white">{PH.map((p,i)=><option key={i} value={i}>{p[0]} · in stock</option>)}</select></div><b>${price(m)}</b></div>)}
+     <div className="flex justify-between mt-4 font-bold text-lg"><span>Total</span><span>${total}</span></div><p className="text-xs text-slate-500">Free doorstep delivery · ~45 min</p>
+     <button className="btn w-full mt-3" onClick={()=>setOrder(0)}>Order delivery</button></div>}
+    {items&&order>=0&&<div className="pp"><p className="font-bold mb-4">Order tracking</p>
+     <ol className="space-y-4">{STEPS.map((s,i)=><li key={s} className="flex items-center gap-3"><span className={"w-8 h-8 rounded-full flex items-center justify-center text-sm transition "+(i<=order?"bg-teal-600 text-white":"bg-slate-200 text-slate-500")}>{i<order||order===3?<Ic n="ck" s={16}/>:i+1}</span><span className={i<=order?"font-semibold":"text-slate-400"}>{s}</span>{i===order&&order<3&&<span className="w-2 h-2 rounded-full bg-teal-600 animate-ping"/>}</li>)}</ol>
+     {order===3&&<button className="btn2 mt-5" onClick={()=>{setOrder(-1);setItems(null)}}>New order</button>}</div>}
+   </div></div></div></section>;
+}
+
+const SEED=[{id:1,date:new Date().toISOString(),t:"10:30",mode:"video",pt:"Bemor #1042"},{id:2,date:new Date().toISOString(),t:"14:00",mode:"clinic",pt:"Bemor #2317"},{id:4,date:new Date(Date.now()+864e5).toISOString(),t:"09:30",mode:"video",pt:"Bemor #3581"}];
+const ADMIN={lg:"demo",pw:"1234"};
+function Portal({onClose,bk,bump}){
+ const [u,setU]=useState(null),[lg,setLg]=useState(""),[pw,setPw]=useState(""),[err,setErr]=useState(false),[nf,setNf]=useState({n:"",sp:"Therapist",lg:"",pw:""}),[ne,setNe]=useState("");
+ const inp="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none focus:border-teal-600 bg-white";
+ const set=(d,k,v)=>{d[k]=v;bump()};
+ const login=()=>{if(lg===ADMIN.lg&&pw===ADMIN.pw)return setU("pick");const d=DOCS.find(x=>x.lg===lg&&x.pw===pw);d?setU(d):setErr(true)};
+ const add=()=>{if(!nf.n||!nf.lg||!nf.pw||DOCS.some(d=>d.lg===nf.lg))return setNe(X("Barcha maydonlarni to‘ldiring (login takrorlanmasin)","Fill all fields (login must be unique)"));DOCS.push({id:Date.now(),n:"Dr. "+nf.n,sp:nf.sp,r:5,ex:1,fee:20,h:Math.floor(Math.random()*360),lg:nf.lg,pw:nf.pw,bio:"",ph:"",on:true});setNf({n:"",sp:"Therapist",lg:"",pw:""});setNe("");bump()};
+ const mine=u&&u.id?bk.filter(b=>b.id===u.id):[];
+ return <div className="fixed inset-0 z-50 bg-[#F0F7FF] overflow-y-auto pp"><div className="max-w-4xl mx-auto p-5">
+  <div className="flex justify-between items-center mb-6"><b className="text-xl">{u==="admin"?X("Admin panel","Admin panel"):X("Shifokor kabineti","Doctor portal")}</b><div className="flex gap-3 items-center">{u&&<button className="btn2" onClick={()=>{setU(null);setLg("");setPw("")}}>{X("Chiqish","Log out")}</button>}<button onClick={onClose} aria-label="Close"><Ic n="x"/></button></div></div>
+  {!u&&<div className="glass rounded-3xl p-6 max-w-sm mx-auto space-y-3"><input className={inp} placeholder="Login" value={lg} onChange={e=>{setLg(e.target.value);setErr(false)}}/><input className={inp} type="password" placeholder={X("Parol","Password")} value={pw} onChange={e=>{setPw(e.target.value);setErr(false)}} onKeyDown={e=>e.key==="Enter"&&login()}/>{err&&<p className="text-red-600 text-sm">{X("Login yoki parol noto‘g‘ri","Wrong login or password")}</p>}<button className="btn w-full" onClick={login}>{X("Kirish","Sign in")}</button></div>}
+  {u==="pick"&&<div className="glass rounded-3xl p-6 max-w-md mx-auto space-y-2"><p className="font-bold mb-2">{X("Kim sifatida kirasiz?","Sign in as")}</p><button className="btn w-full" onClick={()=>setU("admin")}>Admin</button>{DOCS.map(d=><button key={d.id} className="btn2 w-full flex items-center gap-3 text-left" onClick={()=>setU(d)}><Avatar d={d} s={36}/>{d.n}</button>)}</div>}
+  {u==="admin"&&<div className="space-y-6"><div className="glass rounded-3xl p-4 overflow-x-auto"><table className="w-full text-sm min-w-[640px]"><thead><tr className="text-left text-slate-500">{[X("Shifokor","Doctor"),"Login",X("Parol","Password"),X("Narx $","Fee $"),X("Faol","Active"),X("Qabullar","Bookings")].map(h=><th key={h} className="py-2 pr-2">{h}</th>)}</tr></thead><tbody>{DOCS.map(d=><tr key={d.id} className="border-t border-slate-100"><td className="py-2 pr-2"><b>{d.n}</b><br/><span className="text-slate-500">{d.sp}</span></td><td>{d.lg}</td><td><input className="border rounded-lg px-2 py-1 w-32" value={d.pw} onChange={e=>set(d,"pw",e.target.value)}/></td><td><input type="number" className="border rounded-lg px-2 py-1 w-20" value={d.fee} onChange={e=>set(d,"fee",+e.target.value)}/></td><td><input type="checkbox" className="accent-teal-600 w-5 h-5" checked={d.on} onChange={e=>set(d,"on",e.target.checked)}/></td><td>{bk.filter(b=>b.id===d.id).length}</td></tr>)}</tbody></table></div>
+   <div className="glass rounded-3xl p-5"><p className="font-bold mb-3">{X("Yangi shifokor qo‘shish","Add a doctor")}</p><div className="grid sm:grid-cols-2 gap-3"><input className={inp} placeholder={X("Ism familiya","Full name")} value={nf.n} onChange={e=>setNf({...nf,n:e.target.value})}/><select className={inp} value={nf.sp} onChange={e=>setNf({...nf,sp:e.target.value})}>{SPECS.slice(1).map(s=><option key={s} value={s}>{s}</option>)}</select><input className={inp} placeholder="Login" value={nf.lg} onChange={e=>setNf({...nf,lg:e.target.value})}/><input className={inp} placeholder={X("Parol","Password")} value={nf.pw} onChange={e=>setNf({...nf,pw:e.target.value})}/></div>{ne&&<p className="text-red-600 text-sm mt-2">{ne}</p>}<button className="btn mt-3" onClick={add}>{X("Qo‘shish","Add")}</button></div></div>}
+  {u&&u!=="admin"&&u!=="pick"&&<div className="grid md:grid-cols-2 gap-6"><div className="glass rounded-3xl p-6 space-y-3"><div className="flex items-center gap-3"><Avatar d={u}/><div><b>{u.n}</b><p className="text-sm text-slate-500">{u.sp} · ★ {u.r}</p></div></div>
+    <label className="block text-sm font-semibold">{X("Konsultatsiya narxi ($)","Fee ($)")}<input type="number" className={inp} value={u.fee} onChange={e=>set(u,"fee",+e.target.value)}/></label>
+    <label className="block text-sm font-semibold">{X("Tajriba (yil)","Experience (years)")}<input type="number" className={inp} value={u.ex} onChange={e=>set(u,"ex",+e.target.value)}/></label>
+    <label className="block text-sm font-semibold">{X("Telefon","Phone")}<input className={inp} value={u.ph} onChange={e=>set(u,"ph",e.target.value)}/></label>
+    <label className="block text-sm font-semibold">{X("O‘zi haqida","About")}<textarea rows="3" className={inp} value={u.bio} onChange={e=>set(u,"bio",e.target.value)}/></label>
+    <label className="flex justify-between items-center text-sm font-semibold">{X("Yangi bemorlarni qabul qilish","Accepting patients")}<input type="checkbox" className="accent-teal-600 w-5 h-5" checked={u.on} onChange={e=>set(u,"on",e.target.checked)}/></label></div>
+   <div className="glass rounded-3xl p-6"><p className="font-bold mb-3">{X("Mening qabullarim","My appointments")}</p>{mine.length?mine.map((b,i)=><div key={i} className="flex justify-between py-2 border-b border-slate-100 text-sm"><span><b>{b.t}</b> · {new Date(b.date).toLocaleDateString(LOC(),{day:"numeric",month:"long"})}</span><span className="text-slate-600">{b.pt} · {b.mode==="video"?"Video":X("Klinika","Clinic")}</span></div>):<p className="text-slate-500 text-sm">{X("Hozircha qabul yo‘q","No appointments yet")}</p>}</div></div>}
+ </div></div>;
+}
+function App(){
+ const [doc,setDoc]=useState(null),[lang,setLang]=useState(LANG),[portal,setPortal]=useState(false),[bk,setBk]=useState(SEED),[,bump]=useState(0);
+ useEffect(()=>{document.documentElement.lang=lang},[lang]);
+ const go=id=>document.getElementById(id).scrollIntoView({behavior:"smooth"});
+ return <div>
+  <nav className="sticky top-0 z-40 glass"><div className="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
+   <b className="text-lg flex items-center gap-2"><span className="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center"><Ic n="sh" s={16}/></span>MedTech</b>
+   <div className="hidden sm:flex gap-6 text-sm font-medium">{[["check","Symptoms"],["docs","Doctors"],["pharm","Pharmacy"]].map(([i,l])=><button key={i} onClick={()=>go(i)} className="hover:text-teal-700">{l}</button>)}</div>
+   <div className="flex gap-1 items-center"><button className="btn !py-1.5 !px-3 text-sm mr-1" onClick={()=>setPortal(true)}>{X("Shifokor kabineti","Doctor login")}</button>{["uz","en"].map(l=><button key={l} onClick={()=>{LANG=l;setLang(l)}} className={"pill uppercase "+(lang===l?"on":"")}>{l}</button>)}</div></div></nav>
+  <header className="relative overflow-hidden bg-gradient-to-b from-[#F0F7FF] to-white"><div className="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-10 items-center">
+   <div className="up"><span className="pill on">Licensed doctors · 24/7</span>
+    <h1 className="text-4xl md:text-6xl font-bold leading-tight mt-5">Healthcare that comes to <span className="text-teal-600">you</span></h1>
+    <p className="text-slate-600 mt-4 text-lg max-w-md">Check symptoms, see a verified specialist online, and get medicines delivered to your door.</p>
+    <div className="flex flex-wrap gap-3 mt-8"><button className="btn" onClick={()=>go("check")}>Check Symptoms Now</button><button className="btn2" onClick={()=>go("docs")}>Book a Doctor</button></div></div>
+   <div className="relative h-[380px]">
+    <div className="absolute inset-6 rounded-[40px] bg-gradient-to-br from-teal-200 via-[#E6F2FF] to-white shadow-2xl"/>
+    <svg viewBox="0 0 200 200" className="absolute inset-0 m-auto w-64 h-64"><circle cx="100" cy="70" r="34" fill="#fff" stroke="#0D9488" strokeWidth="3"/><path d="M36 190c0-40 28-62 64-62s64 22 64 62z" fill="#fff" stroke="#0D9488" strokeWidth="3"/><path d="M84 140v18a16 16 0 0 0 32 0v-18" fill="none" stroke="#0F172A" strokeWidth="4"/><path d="M92 28h16v10h10v16h-10v10H92V54H82V38h10z" fill="#0D9488" transform="translate(0 -8) scale(1)" opacity="0"/></svg>
+    <div className="glass fl absolute top-4 left-0 rounded-2xl px-4 py-3 text-sm"><b>4.9 ★</b><br/><span className="text-slate-500">12k+ reviews</span></div>
+    <div className="glass fl2 absolute bottom-10 right-0 rounded-2xl px-4 py-3 text-sm flex items-center gap-2"><Ic n="sh" c="text-teal-600"/><span><b>Verified</b><br/><span className="text-slate-500">licensed doctors</span></span></div>
+    <div className="glass fl absolute bottom-0 left-8 rounded-2xl px-4 py-3 text-sm flex items-center gap-2"><Ic n="vi" c="text-teal-600"/>Online in 5 min</div></div></div></header>
+  <Checker onBook={setDoc}/><Doctors onBook={setDoc}/><Pharmacy/>
+  <footer className="bg-[#0F172A] text-slate-300 py-14"><div className="max-w-6xl mx-auto px-5">
+   <div className="rounded-2xl bg-red-500/10 border border-red-400/40 p-5 text-sm text-red-100"><b>{X("Eslatma:","Note:")}</b>{" "}{X("Bu platforma faqat yengil og‘riqlar uchun yaratilgan.","This platform is made only for mild pains.")}</div>
+   <div className="flex flex-wrap justify-between gap-6 mt-8 text-sm"><div><b className="text-white text-lg">MedTech</b><p className="text-slate-400 mt-1">Information shown is general guidance, not a diagnosis.</p></div>
+    <div className="flex gap-5"><a href="#check">Symptoms</a><a href="#docs">Doctors</a><a href="#pharm">Pharmacy</a></div>
+    <button className="btn flex items-center gap-2"><Ic n="ph" s={16}/>Support chat</button></div></div></footer>
+  {doc&&<Booking d={doc} onClose={()=>setDoc(null)} onSave={b=>setBk(x=>[...x,b])}/>}
+  {portal&&<Portal onClose={()=>setPortal(false)} bk={bk} bump={()=>bump(n=>n+1)}/>}
+ </div>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script></body></html>
